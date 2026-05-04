@@ -1,0 +1,10 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<article class="dzion-room-type container py-5">
+	<h1>{{ title }}</h1>
+	{% if capacity %}
+	<p class="text-muted">Sleeps up to {{ capacity }} guests</p>
+	{% endif %}
+	<div class="dzion-room-description">{{ description | safe }}</div>
+</article>
+{% endblock %}

@@ -1,0 +1,51 @@
+{
+ "app": "dzion_resort",
+ "charts": [],
+ "content": "[{\"id\":\"dzionHdr\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Dzion Resort — Website</b></span>\",\"col\":12}},{\"id\":\"dzionP\",\"type\":\"paragraph\",\"data\":{\"text\":\"Configure the public coming-soon page: contact details, hero video URL, SEO, and social profiles.\",\"col\":12}}]",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "building",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Dzion Resort",
+ "links": [
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Resort Settings",
+   "link_count": 0,
+   "link_to": "Resort Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Resort Social Link",
+   "link_count": 0,
+   "link_to": "Resort Social Link",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  }
+ ],
+ "module": "Website",
+ "name": "Dzion Resort",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 10.0,
+ "shortcuts": [],
+ "title": "Dzion Resort",
+ "type": "Workspace"
+}

@@ -1,0 +1,195 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-03-28 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contact_section",
+  "phone",
+  "whatsapp",
+  "col_break_1",
+  "email",
+  "booking_email",
+  "address_section",
+  "address",
+  "google_maps_url",
+  "content_section",
+  "tagline",
+  "hero_subtext",
+  "launch_date",
+  "col_break_2",
+  "booking_url",
+  "footer_tagline",
+  "video_section",
+  "video_url",
+  "video_poster",
+  "seo_section",
+  "meta_title",
+  "meta_description",
+  "og_image"
+ ],
+ "fields": [
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Contact Information"
+  },
+  {
+   "description": "Displayed in footer and contact section. Include country code e.g. +91 98765 43210",
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "description": "Full number with country code for wa.me link e.g. 919876543210",
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp Number"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email Address",
+   "options": "Email"
+  },
+  {
+   "description": "Separate reservations email if different from main",
+   "fieldname": "booking_email",
+   "fieldtype": "Data",
+   "label": "Reservations Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "description": "Displayed in footer",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Full Address"
+  },
+  {
+   "description": "Link for 'Get Directions' button",
+   "fieldname": "google_maps_url",
+   "fieldtype": "Data",
+   "label": "Google Maps URL"
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "label": "Coming Soon Content"
+  },
+  {
+   "default": "Where the Mist Meets Luxury",
+   "description": "Shown below the resort name on the hero",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Hero Tagline"
+  },
+  {
+   "default": "An intimate luxury retreat nestled in the misty hills of Coorg, Karnataka",
+   "fieldname": "hero_subtext",
+   "fieldtype": "Small Text",
+   "label": "Hero Sub-text"
+  },
+  {
+   "description": "Set this to show a countdown timer. Leave blank to hide countdown.",
+   "fieldname": "launch_date",
+   "fieldtype": "Datetime",
+   "label": "Launch Date & Time"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "External booking link shown as CTA button",
+   "fieldname": "booking_url",
+   "fieldtype": "Data",
+   "label": "Booking / Reservation URL"
+  },
+  {
+   "default": "A sanctuary of refined luxury in the coffee estates of Coorg. Where ancient forests meet timeless hospitality.",
+   "fieldname": "footer_tagline",
+   "fieldtype": "Small Text",
+   "label": "Footer Description"
+  },
+  {
+   "fieldname": "video_section",
+   "fieldtype": "Section Break",
+   "label": "Background Video"
+  },
+  {
+   "description": "Direct MP4 URL for the hero video. Leave blank to use the built-in default resort video from this app.",
+   "fieldname": "video_url",
+   "fieldtype": "Data",
+   "label": "Video URL"
+  },
+  {
+   "description": "Shown while video loads, or on mobile instead of video",
+   "fieldname": "video_poster",
+   "fieldtype": "Attach Image",
+   "label": "Video Poster / Fallback Image"
+  },
+  {
+   "fieldname": "seo_section",
+   "fieldtype": "Section Break",
+   "label": "SEO"
+  },
+  {
+   "default": "Dzion Resort Coorg \u2014 Coming Soon",
+   "fieldname": "meta_title",
+   "fieldtype": "Data",
+   "label": "Page Title"
+  },
+  {
+   "description": "Max 160 characters",
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Meta Description"
+  },
+  {
+   "description": "Open Graph / social share image",
+   "fieldname": "og_image",
+   "fieldtype": "Attach Image",
+   "label": "OG / Social Share Image"
+  }
+ ],
+ "icon": "fa fa-building",
+ "idx": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-03-28 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dzion Resort",
+ "name": "Resort Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Administrator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Website Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

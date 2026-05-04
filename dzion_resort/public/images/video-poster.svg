@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="D-Zion Resort poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0c"/>
+      <stop offset="0.55" stop-color="#161510"/>
+      <stop offset="1" stop-color="#222318"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#3d3827" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0d0d0c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <text x="800" y="360" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="34" letter-spacing="0.52em" fill="#c9a84c" opacity="0.9">EST. 2026 · COORG, INDIA</text>
+  <text x="800" y="495" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="158" letter-spacing="0.12em" fill="#f5f0e8">D-ZION</text>
+  <text x="800" y="560" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="28" letter-spacing="0.28em" fill="#d9d2c7" opacity="0.88">WHERE THE MIST MEETS LUXURY</text>
+  <path d="M610 612h380" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+</svg>

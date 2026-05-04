@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="facebook-domain-verification" content="blobcamaxxyl2an4d98yj0zff015wo" />
+	{# Safe defaults: this template may extend web.html for 404/error — context can be minimal #}
+	{%- set pm = page_meta if page_meta is defined else {} -%}
+	{%- set _title = pm.get("title") or (title if title is defined else "") or "Dzion Resort Coorg" -%}
+	{%- set _desc = pm.get("description") or (description if description is defined else "") -%}
+	<title>{{ _title }}</title>
+
+	<meta name="description" content="{{ _desc }}" />
+	{%- if pm.get("keywords") %}
+	<meta name="keywords" content="{{ pm.keywords }}" />
+	{%- endif %}
+	<meta property="og:title" content="{{ pm.get('og_title') or _title }}" />
+	<meta property="og:description" content="{{ pm.get('og_description') or _desc }}" />
+	{%- set _ogi = pm.get('og_image') or (og_image if og_image is defined else '') %}
+	{%- if _ogi %}
+	<meta property="og:image" content="{{ _ogi }}" />
+	{%- endif %}
+	{%- if pm.get("og_url") %}
+	<meta property="og:url" content="{{ pm.get('og_url') }}" />
+	{%- endif %}
+	{%- if pm.get("og_locale") %}
+	<meta property="og:locale" content="{{ pm.get('og_locale') }}" />
+	{%- endif %}
+	{%- if pm.get("og_site_name") %}
+	<meta property="og:site_name" content="{{ pm.get('og_site_name') }}" />
+	{%- endif %}
+	<meta property="og:type" content="{{ pm.get('og_type') or 'website' }}" />
+	<meta name="twitter:card" content="{{ pm.get('twitter_card') or 'summary_large_image' }}" />
+	<meta name="twitter:title" content="{{ pm.get('twitter_title') or _title }}" />
+	<meta name="twitter:description" content="{{ pm.get('twitter_description') or _desc }}" />
+	{%- if pm.get("twitter_site") %}
+	<meta name="twitter:site" content="{{ pm.get('twitter_site') }}" />
+	{%- endif %}
+	{%- if pm.get("twitter_creator") %}
+	<meta name="twitter:creator" content="{{ pm.get('twitter_creator') }}" />
+	{%- endif %}
+	{%- if _ogi %}
+	<meta name="twitter:image" content="{{ pm.get('twitter_image') or _ogi }}" />
+	{%- endif %}
+	{%- if pm.get("canonical_url") %}
+	<link rel="canonical" href="{{ pm.canonical_url }}" />
+	{%- endif %}
+
+	<link rel="icon" type="image/svg+xml" href="/assets/dzion_resort/images/favicon.svg" />
+	<link rel="shortcut icon" href="/assets/dzion_resort/images/favicon.svg" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+	{%- if video_poster_url is defined and video_poster_url %}
+	<link rel="preload" as="image" href="{{ video_poster_url }}" fetchpriority="high" />
+	{%- endif %}
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Jost:wght@200;300;400&family=Cinzel:wght@400&display=swap" rel="stylesheet" />
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+	{%- for href in (dzion_stylesheet_hrefs if dzion_stylesheet_hrefs is defined else []) %}
+	<link type="text/css" rel="stylesheet" href="{{ href }}?v={{ dzion_css_v|default(1) }}" />
+	{%- endfor %}
+	{# JSON-LD: do not use {% include %} — Jinja loaders often fail on nested paths; keep in base.html #}
+	{%- set _pk = page_key if page_key is defined else none -%}
+	{%- set _path = request_path if request_path is defined else (frappe.request.path if frappe.request else '/') -%}
+	{%- set _blocks = get_json_ld_for_page(_pk, _path) -%}
+	{%- for block in _blocks -%}
+	<script type="application/ld+json">{{ block | tojson }}</script>
+	{%- endfor -%}
+</head>
+
+<body class="dzion-body">
+{% block page_body %}{% endblock %}
+{% block footer_scripts %}{% endblock %}
+</body>
+</html>

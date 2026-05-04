@@ -1,0 +1,279 @@
+{
+  "business_name": "Dzion Resort Coorg",
+  "address": "Madikeri, Kodagu (Coorg), Karnataka, India — update with full postal address",
+  "phone": "+91-00000-00000",
+  "website": "https://dzionresortcoorg.com",
+  "categories": [
+    "Resort hotel",
+    "Hotel",
+    "Tourist attraction"
+  ],
+  "google_qa": [
+    [
+      "What is the best time to visit Coorg?",
+      "October–May for trekking and views; June–September for lush monsoon forests and mist."
+    ],
+    [
+      "How far is Coorg from Bangalore?",
+      "Madikeri is about 250–270 km by road, typically 5–7 hours depending on route and traffic."
+    ],
+    [
+      "Do you have private pool rooms?",
+      "We offer categories with private pool experiences—confirm availability when booking."
+    ],
+    [
+      "Is Dzion Resort good for honeymoon?",
+      "Yes—romantic dining, forest setting, and curated honeymoon packages."
+    ],
+    [
+      "Are pets allowed?",
+      "Contact reservations with pet details; policy varies by room and season."
+    ],
+    [
+      "What is check-in and check-out time?",
+      "Check-in from 14:00 and check-out by 11:00; early check-in is subject to availability."
+    ],
+    [
+      "Nearest airport to Coorg?",
+      "Mangalore (IXE) and Kannur are common; drive times vary by route."
+    ],
+    [
+      "Nearest railway station?",
+      "Mysuru Junction is a major hub; road transfers to Coorg are common."
+    ],
+    [
+      "Do you serve vegetarian food?",
+      "Yes—please share dietary preferences at booking."
+    ],
+    [
+      "Is parking available?",
+      "On-site parking is available for guests—confirm for large vehicles."
+    ],
+    {
+      "question": "What about booking at Dzion Resort Coorg?",
+      "answer": "We're happy to help with booking. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about payment at Dzion Resort Coorg?",
+      "answer": "We're happy to help with payment. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about wifi at Dzion Resort Coorg?",
+      "answer": "We're happy to help with wifi. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about room service at Dzion Resort Coorg?",
+      "answer": "We're happy to help with room service. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about laundry at Dzion Resort Coorg?",
+      "answer": "We're happy to help with laundry. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about doctor at Dzion Resort Coorg?",
+      "answer": "We're happy to help with doctor. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about wheelchair at Dzion Resort Coorg?",
+      "answer": "We're happy to help with wheelchair. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about kids at Dzion Resort Coorg?",
+      "answer": "We're happy to help with kids. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about extra bed at Dzion Resort Coorg?",
+      "answer": "We're happy to help with extra bed. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about monsoon at Dzion Resort Coorg?",
+      "answer": "We're happy to help with monsoon. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about trekking at Dzion Resort Coorg?",
+      "answer": "We're happy to help with trekking. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about coffee tour at Dzion Resort Coorg?",
+      "answer": "We're happy to help with coffee tour. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about birdwatching at Dzion Resort Coorg?",
+      "answer": "We're happy to help with birdwatching. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about honeymoon cake at Dzion Resort Coorg?",
+      "answer": "We're happy to help with honeymoon cake. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about candlelight dinner at Dzion Resort Coorg?",
+      "answer": "We're happy to help with candlelight dinner. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about corporate event at Dzion Resort Coorg?",
+      "answer": "We're happy to help with corporate event. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about conference hall at Dzion Resort Coorg?",
+      "answer": "We're happy to help with conference hall. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about group discount at Dzion Resort Coorg?",
+      "answer": "We're happy to help with group discount. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about GST invoice at Dzion Resort Coorg?",
+      "answer": "We're happy to help with GST invoice. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about cancellation at Dzion Resort Coorg?",
+      "answer": "We're happy to help with cancellation. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about refund at Dzion Resort Coorg?",
+      "answer": "We're happy to help with refund. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about ID proof at Dzion Resort Coorg?",
+      "answer": "We're happy to help with ID proof. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about foreign guests at Dzion Resort Coorg?",
+      "answer": "We're happy to help with foreign guests. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about alcohol at Dzion Resort Coorg?",
+      "answer": "We're happy to help with alcohol. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about bonfire at Dzion Resort Coorg?",
+      "answer": "We're happy to help with bonfire. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about music at Dzion Resort Coorg?",
+      "answer": "We're happy to help with music. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about generator at Dzion Resort Coorg?",
+      "answer": "We're happy to help with generator. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about hot water at Dzion Resort Coorg?",
+      "answer": "We're happy to help with hot water. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about AC at Dzion Resort Coorg?",
+      "answer": "We're happy to help with AC. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about heater at Dzion Resort Coorg?",
+      "answer": "We're happy to help with heater. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about valley view at Dzion Resort Coorg?",
+      "answer": "We're happy to help with valley view. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about forest view at Dzion Resort Coorg?",
+      "answer": "We're happy to help with forest view. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Abbey Falls distance at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Abbey Falls distance. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Raja Seat distance at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Raja Seat distance. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Dubare distance at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Dubare distance. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Nagarhole safari at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Nagarhole safari. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Iruppu Falls at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Iruppu Falls. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Virajpet at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Virajpet. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Kushalnagar at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Kushalnagar. Contact our reservations team with your dates and needs for exact details and availability."
+    },
+    {
+      "question": "What about Gonikoppal at Dzion Resort Coorg?",
+      "answer": "We're happy to help with Gonikoppal. Contact our reservations team with your dates and needs for exact details and availability."
+    }
+  ],
+  "google_post_templates": [
+    {
+      "type": "promotional",
+      "title": "Forest pool villas",
+      "body": "Escape to misty Coorg—private pools & curated dining. Book direct on our website."
+    },
+    {
+      "type": "seasonal",
+      "title": "Monsoon magic",
+      "body": "Watch the forest turn emerald—special monsoon stays & hot cocoa evenings."
+    },
+    {
+      "type": "offer",
+      "title": "Honeymoon add-ons",
+      "body": "Candlelight dinner & room surprises—mention this post when you reserve."
+    },
+    {
+      "type": "promotional",
+      "title": "Corporate offsites",
+      "body": "Team outings with meals, meeting space & activities—enquire for 20+ guests."
+    },
+    {
+      "type": "seasonal",
+      "title": "Summer cool",
+      "body": "Beat the heat at 1000m+—coffee mornings & pool afternoons."
+    },
+    {
+      "type": "offer",
+      "title": "Long weekend",
+      "body": "2N3D packages from Bangalore—limited slots on peak weekends."
+    },
+    {
+      "type": "promotional",
+      "title": "Birdwatching week",
+      "body": "Guided trails & endemic species—bring binoculars."
+    },
+    {
+      "type": "seasonal",
+      "title": "New Year in Coorg",
+      "body": "Ring in the year with forest views & gala dinner options."
+    },
+    {
+      "type": "offer",
+      "title": "Family fun",
+      "body": "Kid-friendly spaces & nature walks—ask for interconnecting rooms."
+    },
+    {
+      "type": "promotional",
+      "title": "Coffee country",
+      "body": "Plantation walks & Kodava flavours—stay at Dzion Resort Coorg."
+    }
+  ],
+  "local_citation_targets": [
+    "TripAdvisor",
+    "MakeMyTrip",
+    "Goibibo",
+    "Yatra",
+    "Booking.com",
+    "Airbnb",
+    "Expedia",
+    "HolidayIQ",
+    "Cleartrip",
+    "NatureWings",
+    "OYO",
+    "Zostel"
+  ]
+}

@@ -1,0 +1,7 @@
+{# JSON-LD in <head> — requires page_meta / page_key from controller #}
+{%- set _pk = page_key if page_key is defined else none -%}
+{%- set _path = request_path if request_path is defined else (frappe.request.path if frappe.request else '/') -%}
+{%- set _blocks = get_json_ld_for_page(_pk, _path) -%}
+{%- for block in _blocks -%}
+<script type="application/ld+json">{{ block | tojson }}</script>
+{%- endfor -%}

@@ -1,0 +1,14 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<article class="dzion-blog-post container py-5">
+	<header class="mb-4">
+		<h1>{{ title }}</h1>
+		{% if published_on %}
+		<time class="text-muted" datetime="{{ published_on }}">{{ frappe.utils.format_date(published_on) }}</time>
+		{% endif %}
+	</header>
+	<div class="dzion-blog-content">
+		{{ content | safe }}
+	</div>
+</article>
+{% endblock %}
