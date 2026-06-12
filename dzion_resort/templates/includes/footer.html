@@ -1,0 +1,55 @@
+<footer class="dzion-site-footer" id="site-footer">
+	<div class="dzion-site-footer__top">
+		<div class="dzion-site-footer__brand">
+			<img src="/assets/dzion_resort/images/logo-white.svg" alt="Dzion Resort Coorg" class="dzion-site-footer__logo" />
+			<p class="dzion-site-footer__tagline">
+				{{ settings.footer_tagline or "A sanctuary of refined luxury in the coffee estates of Coorg." }}
+			</p>
+			{% if social_links %}
+			<div class="dzion-site-footer__social">
+				{% for link in social_links %}
+				<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.platform }}">
+					<i class="{{ link.icon_class or 'fa-solid fa-link' }}" aria-hidden="true"></i>
+				</a>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+
+		<div class="dzion-site-footer__col">
+			<h3>Explore</h3>
+			<a href="/rooms">Rooms &amp; Suites</a>
+			<a href="/packages/honeymoon">Honeymoon</a>
+			<a href="/packages/family">Family</a>
+			<a href="/dining">Dining</a>
+			<a href="/activities">Experiences</a>
+			<a href="/gallery">Gallery</a>
+			<a href="/blog">Journal</a>
+		</div>
+
+		<div class="dzion-site-footer__col">
+			<h3>Contact</h3>
+			{% if settings.phone %}
+			<a href="tel:{{ settings.phone | replace(' ', '') | replace('-', '') }}">{{ settings.phone }}</a>
+			{% endif %}
+			{% if settings.email %}
+			<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+			{% endif %}
+			{% if settings.address %}
+			<address>{{ settings.address }}</address>
+			{% endif %}
+			{% if settings.google_maps_url %}
+			<a href="{{ settings.google_maps_url }}" target="_blank" rel="noopener">Get Directions</a>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="dzion-site-footer__bottom">
+		<p>&copy; {{ frappe.utils.now_datetime().year }} D-Zion Resort Coorg. All rights reserved.</p>
+		<nav aria-label="Legal">
+			<a href="/privacy">Privacy</a>
+			<span aria-hidden="true">·</span>
+			<a href="/terms">Terms</a>
+		</nav>
+	</div>
+</footer>

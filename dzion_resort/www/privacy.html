@@ -1,0 +1,13 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<h1>Privacy Policy</h1>
+</section>
+<div class="dzion-content">
+	<p>We respect your privacy. Information collected through this website (including newsletter sign-up and reservation requests) is used only to respond to your enquiry and improve our services.</p>
+	<p>We do not sell personal data to third parties. Payment and booking data processed through our booking engine provider is subject to their privacy policy and applicable law.</p>
+	<p>For questions, contact {{ settings.email or "our reservations team" }}.</p>
+</div>
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

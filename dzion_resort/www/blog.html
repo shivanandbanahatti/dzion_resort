@@ -1,0 +1,22 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<h1>Journal</h1>
+	<p>Stories from Coorg — travel, nature, and life at Dzion Resort.</p>
+</section>
+<div class="dzion-room-grid">
+	{% for post in posts %}
+	<article class="dzion-room-card">
+		<h2>{{ post.title }}</h2>
+		{% if post.meta_description %}<p>{{ post.meta_description }}</p>{% endif %}
+		<a href="/{{ post.route }}" class="dzion-link">Read <span aria-hidden="true">→</span></a>
+	</article>
+	{% else %}
+	<article class="dzion-room-card">
+		<p>Blog posts will appear here once published in Desk → Dzion Blog Post.</p>
+	</article>
+	{% endfor %}
+</div>
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

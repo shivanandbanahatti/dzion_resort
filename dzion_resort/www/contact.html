@@ -1,0 +1,33 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<h1>Contact</h1>
+	<p>Reservations, bespoke packages, and celebrations — our team is here to help.</p>
+</section>
+<div class="dzion-contact-grid">
+	<div class="dzion-contact-info">
+		{% if settings.phone %}
+		<p><strong>Phone</strong><br /><a href="tel:{{ settings.phone | replace(' ', '') }}">{{ settings.phone }}</a></p>
+		{% endif %}
+		{% if settings.email %}
+		<p><strong>Email</strong><br /><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+		{% endif %}
+		{% if settings.booking_email %}
+		<p><strong>Reservations</strong><br /><a href="mailto:{{ settings.booking_email }}">{{ settings.booking_email }}</a></p>
+		{% endif %}
+		{% if settings.address %}
+		<p><strong>Address</strong><br />{{ settings.address }}</p>
+		{% endif %}
+		{% if whatsapp_url %}
+		<p><a href="{{ whatsapp_url }}" class="btn-outline" target="_blank" rel="noopener">WhatsApp</a></p>
+		{% endif %}
+	</div>
+	<div class="dzion-contact-form">
+		<p>Prefer to book online? Use our secure reservation page.</p>
+		<p><a href="{{ booking_href }}" class="btn-gold"
+			{% if booking_href.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Book Your Stay</a></p>
+	</div>
+</div>
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

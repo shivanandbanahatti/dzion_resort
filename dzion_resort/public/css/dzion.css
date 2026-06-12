@@ -180,6 +180,7 @@ body.dzion-body footer.web-footer {
 	right: 32px;
 	bottom: 32px;
 	z-index: 20;
+	pointer-events: auto;
 	width: 48px;
 	height: 48px;
 	border: 1px solid rgba(255, 255, 255, 0.3);

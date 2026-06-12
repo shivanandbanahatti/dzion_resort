@@ -66,12 +66,18 @@ def _add_doctype_routes(out: list[dict], doctype: str, changefreq: str, priority
 
 
 def get_context(context):
+	from dzion_resort.utils.site import should_show_full_site
+
 	links: list[dict] = []
 
 	# Homepage
 	_append(links, "/", changefreq="weekly", priority="1.0")
 
-	# Core marketing pages (publish as you add www/*.html controllers)
+	if not should_show_full_site():
+		context.links = links
+		return context
+
+	# Core marketing pages
 	static_pages = [
 		("/rooms", "weekly", "0.9"),
 		("/packages/honeymoon", "weekly", "0.9"),
@@ -83,9 +89,17 @@ def get_context(context):
 		("/about", "monthly", "0.5"),
 		("/contact", "monthly", "0.5"),
 		("/blog", "weekly", "0.8"),
+		("/book", "weekly", "0.9"),
+		("/privacy", "yearly", "0.3"),
+		("/terms", "yearly", "0.3"),
 	]
 	for path, cf, pr in static_pages:
 		_append(links, path, changefreq=cf, priority=pr)
+
+	from dzion_resort.rooms.repository import get_published_rooms
+
+	for room in get_published_rooms():
+		_append(links, f"/rooms/{room['slug']}", changefreq="weekly", priority="0.85")
 
 	_add_doctype_routes(links, "Dzion Blog Post", changefreq="monthly", priority="0.7")
 	_add_doctype_routes(links, "Dzion Room Type", changefreq="monthly", priority="0.9")

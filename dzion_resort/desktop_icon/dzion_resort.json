@@ -1,0 +1,12 @@
+{
+ "app": "dzion_resort",
+ "doctype": "Desktop Icon",
+ "icon_type": "App",
+ "idx": 10,
+ "label": "Dzion Resort",
+ "link_to": "Dzion Resort",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/dzion_resort/images/dzion-desk-icon.svg",
+ "name": "Dzion Resort",
+ "standard": 1
+}

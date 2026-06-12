@@ -1,0 +1,33 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<h1>Reserve Your Stay</h1>
+	<p>Check availability, view rates, and confirm your reservation securely.</p>
+</section>
+<div class="dzion-booking-wrap">
+	{% if booking_embed %}
+	<div class="dzion-booking-embed" id="dzion-booking-embed">
+		{{ booking_embed | safe }}
+	</div>
+	{% elif booking_external %}
+	<div class="dzion-booking-placeholder">
+		<p>Our online booking engine opens in a secure window.</p>
+		<p><a href="{{ booking_external }}" class="btn-gold" target="_blank" rel="noopener">Continue to Book</a></p>
+	</div>
+	{% else %}
+	<div class="dzion-booking-placeholder">
+		<p>Online booking will be available shortly. Contact us to reserve your dates.</p>
+		{% if settings.booking_email %}
+		<p><a href="mailto:{{ settings.booking_email }}">{{ settings.booking_email }}</a></p>
+		{% elif settings.email %}
+		<p><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+		{% endif %}
+		{% if whatsapp_url %}
+		<p><a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp reservations</a></p>
+		{% endif %}
+	</div>
+	{% endif %}
+</div>
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

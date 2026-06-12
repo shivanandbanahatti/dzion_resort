@@ -1,0 +1,61 @@
+	<script type="application/json" id="dzion-page-config">
+{{ {"launchDate": launch_date_iso or "", "showCountdown": show_countdown} | tojson }}
+	</script>
+	<script>
+	(function () {
+		var el = document.getElementById("dzion-page-config");
+		if (el) {
+			try {
+				window.DZION = JSON.parse(el.textContent);
+			} catch (e) {
+				window.DZION = { launchDate: "", showCountdown: false };
+			}
+		}
+	})();
+	</script>
+
+	<script type="application/json" id="dzion-frappe-stub">
+{{ {
+	"build_version": build_version,
+	"dev_server": dev_server,
+	"socketio_port": frappe.socketio_port or 9000,
+	"show_language_picker": show_language_picker or false
+} | tojson }}
+	</script>
+	<script>
+	(function () {
+		window.frappe = window.frappe || {};
+		var el = document.getElementById("dzion-frappe-stub");
+		var cfg = el ? JSON.parse(el.textContent) : {};
+		window._version_number = cfg.build_version || "";
+		frappe.ready_events = [];
+		frappe.ready = function (fn) {
+			frappe.ready_events.push(fn);
+		};
+		window.dev_server = cfg.dev_server;
+		window.socketio_port = cfg.socketio_port || 9000;
+		window.show_language_picker = !!cfg.show_language_picker;
+	})();
+	</script>
+	<script type="application/json" id="frappe-boot-json">
+{{ (boot or {}) | tojson }}
+	</script>
+	<script>
+	(function () {
+		var el = document.getElementById("frappe-boot-json");
+		if (el && window.frappe) {
+			try {
+				frappe.boot = JSON.parse(el.textContent);
+				frappe.sys_defaults = (frappe.boot && frappe.boot.sysdefaults) || {};
+			} catch (e) {
+				frappe.boot = {};
+				frappe.sys_defaults = {};
+			}
+		}
+	})();
+	</script>
+	{{ include_script("frappe-web.bundle.js") }}
+	{%- for href in dzion_script_hrefs %}
+	<script type="text/javascript" src="{{ href }}?v={{ dzion_js_v }}" defer></script>
+	{%- endfor %}
+	<!-- csrf_token -->

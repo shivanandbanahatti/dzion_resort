@@ -1,0 +1,1073 @@
+/* Dzion Resort — full site (navbar, interior pages) */
+
+body.dzion-body--site {
+	cursor: auto;
+}
+
+body.dzion-body--site::after {
+	display: none;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+/* —— Navbar —— */
+.dzion-nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	padding: 1rem 1.5rem;
+	background: linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0) 100%);
+	transition: background 0.35s ease;
+}
+
+.dzion-nav.is-scrolled {
+	background: rgba(10, 10, 10, 0.92);
+	backdrop-filter: blur(12px);
+}
+
+.dzion-nav__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.dzion-nav__logo {
+	display: flex;
+	align-items: center;
+	text-decoration: none;
+	color: var(--text-on-dark);
+}
+
+.dzion-nav__logo-img {
+	height: 36px;
+	width: auto;
+}
+
+.dzion-nav__logo-text {
+	display: none;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	letter-spacing: 0.2em;
+}
+
+.dzion-nav__links {
+	display: none;
+	gap: 1.75rem;
+}
+
+.dzion-nav__links a {
+	color: var(--text-on-dark-muted);
+	text-decoration: none;
+	font-size: 0.8rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transition: color 0.25s ease;
+}
+
+.dzion-nav__links a:hover {
+	color: var(--gold);
+}
+
+.dzion-nav__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.dzion-nav__wa {
+	color: var(--gold);
+	font-size: 1.25rem;
+	text-decoration: none;
+}
+
+.dzion-nav__toggle {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 40px;
+	height: 40px;
+	padding: 8px;
+	background: transparent;
+	border: 1px solid rgba(201, 168, 76, 0.35);
+	cursor: pointer;
+}
+
+.dzion-nav__toggle span {
+	display: block;
+	height: 1px;
+	background: var(--gold);
+	transition: transform 0.3s ease;
+}
+
+.dzion-nav__drawer {
+	position: fixed;
+	inset: 0;
+	top: 64px;
+	background: rgba(10, 10, 10, 0.97);
+	padding: 2rem 1.5rem;
+	z-index: 99;
+}
+
+.dzion-nav__drawer nav {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.dzion-nav__drawer a {
+	color: var(--text-on-dark);
+	text-decoration: none;
+	font-size: 1.1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+	.dzion-nav__links {
+		display: flex;
+	}
+
+	.dzion-nav__toggle {
+		display: none;
+	}
+}
+
+/* —— Site layout —— */
+.dzion-site-main {
+	padding-top: 72px;
+	min-height: 100vh;
+	background: var(--obsidian);
+}
+
+.dzion-page-hero {
+	padding: 4rem 1.5rem 3rem;
+	text-align: center;
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.dzion-page-hero h1 {
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 5vw, 3.5rem);
+	font-weight: 300;
+	color: var(--text-on-dark);
+	margin-bottom: 1rem;
+}
+
+.dzion-page-hero p {
+	color: var(--text-on-dark-muted);
+	font-size: 1.05rem;
+	line-height: 1.7;
+}
+
+.dzion-section {
+	padding: 4rem 1.5rem;
+}
+
+.dzion-section__inner {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.dzion-section__inner--center {
+	text-align: center;
+}
+
+.dzion-kicker {
+	display: block;
+	font-family: var(--font-ornament);
+	font-size: 0.7rem;
+	letter-spacing: 0.25em;
+	color: var(--gold);
+	margin-bottom: 1rem;
+}
+
+.dzion-section__title {
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 4vw, 2.75rem);
+	font-weight: 300;
+	color: var(--text-on-dark);
+	margin-bottom: 1rem;
+}
+
+.dzion-section__title em {
+	font-style: italic;
+	color: var(--champagne);
+}
+
+.dzion-section__text {
+	color: var(--text-on-dark-muted);
+	line-height: 1.8;
+	max-width: 640px;
+}
+
+.dzion-section__inner--center .dzion-section__text {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.dzion-link {
+	color: var(--gold);
+	text-decoration: none;
+	font-size: 0.85rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* —— Home hero —— */
+.dzion-hero--home {
+	position: relative;
+	min-height: calc(100vh - 72px);
+	display: flex;
+	align-items: flex-end;
+	padding: 3rem 1.5rem;
+}
+
+.dzion-hero__media {
+	position: absolute;
+	inset: 0;
+}
+
+.dzion-hero__video,
+.dzion-hero__poster,
+.dzion-hero__fallback {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.dzion-hero__fallback {
+	background: linear-gradient(135deg, var(--charcoal), var(--forest));
+}
+
+.dzion-hero__overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.75) 100%);
+}
+
+.dzion-hero__content {
+	position: relative;
+	z-index: 2;
+	max-width: 1100px;
+	margin: 0 auto;
+	width: 100%;
+}
+
+.dzion-hero__eyebrow {
+	font-family: var(--font-ornament);
+	font-size: 0.75rem;
+	letter-spacing: 0.3em;
+	color: var(--gold);
+	margin-bottom: 1rem;
+}
+
+.dzion-hero__title {
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 6vw, 4rem);
+	font-weight: 300;
+	color: var(--text-on-dark);
+	margin-bottom: 1rem;
+	max-width: 14ch;
+}
+
+.dzion-hero__lead {
+	color: var(--text-on-dark-muted);
+	font-size: 1.1rem;
+	line-height: 1.7;
+	max-width: 520px;
+	margin-bottom: 2rem;
+}
+
+.dzion-hero__cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+/* —— Cards —— */
+.dzion-card-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+	.dzion-card-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.dzion-card {
+	padding: 2rem;
+	border: 1px solid rgba(201, 168, 76, 0.2);
+	background: rgba(26, 24, 20, 0.6);
+}
+
+.dzion-card h3 {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	color: var(--champagne);
+	margin-bottom: 0.75rem;
+}
+
+.dzion-card p {
+	color: var(--text-on-dark-muted);
+	line-height: 1.65;
+	margin-bottom: 1.25rem;
+	font-size: 0.95rem;
+}
+
+.dzion-section--cta {
+	border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* —— Interior content blocks —— */
+.dzion-content {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 0 1.5rem 4rem;
+	color: var(--text-on-dark-muted);
+	line-height: 1.8;
+}
+
+.dzion-content h2 {
+	font-family: var(--font-display);
+	color: var(--text-on-dark);
+	font-size: 1.75rem;
+	margin: 2rem 0 1rem;
+}
+
+/* —— Rooms catalog —— */
+.dzion-rooms-filter {
+	padding: 0 1.5rem 1.5rem;
+}
+
+.dzion-rooms-filter__inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.dzion-filter-btn {
+	background: transparent;
+	border: 1px solid rgba(201, 168, 76, 0.35);
+	color: var(--text-on-dark-muted);
+	padding: 0.45rem 1rem;
+	font-family: var(--font-ui);
+	font-size: 0.7rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: var(--transition-smooth);
+}
+
+.dzion-filter-btn:hover,
+.dzion-filter-btn.is-active {
+	border-color: var(--gold);
+	color: var(--gold);
+	background: rgba(201, 168, 76, 0.08);
+}
+
+.dzion-room-grid {
+	display: grid;
+	gap: 2rem;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 1.5rem 4rem;
+}
+
+.dzion-room-grid--catalog {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+	.dzion-room-grid--catalog {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.dzion-room-grid--compact {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+	.dzion-room-grid--compact {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.dzion-room-grid--home {
+	margin-top: 2rem;
+	padding-bottom: 0;
+}
+
+.dzion-section__cta-link {
+	margin-top: 2rem;
+	text-align: center;
+}
+
+.dzion-room-card {
+	border: 1px solid rgba(201, 168, 76, 0.2);
+	background: rgba(18, 16, 14, 0.85);
+	overflow: hidden;
+	transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.dzion-room-card--image:hover {
+	border-color: rgba(201, 168, 76, 0.45);
+	transform: translateY(-2px);
+}
+
+.dzion-room-card.is-hidden {
+	display: none;
+}
+
+.dzion-room-card__media {
+	display: block;
+	position: relative;
+	aspect-ratio: 4/3;
+	overflow: hidden;
+}
+
+.dzion-room-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.dzion-room-card__media:hover img {
+	transform: scale(1.04);
+}
+
+.dzion-room-card__badge {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	background: rgba(10, 10, 10, 0.75);
+	border: 1px solid rgba(201, 168, 76, 0.4);
+	color: var(--gold);
+	font-size: 0.65rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	padding: 0.35rem 0.65rem;
+}
+
+.dzion-room-card__body {
+	padding: 1.5rem;
+}
+
+.dzion-room-card h2,
+.dzion-room-card h3 {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-weight: 400;
+	margin-bottom: 0.5rem;
+}
+
+.dzion-room-card h2 a,
+.dzion-room-card h3 a {
+	color: var(--champagne);
+	text-decoration: none;
+}
+
+.dzion-room-card__tagline {
+	color: var(--text-on-dark-muted);
+	font-size: 0.95rem;
+	line-height: 1.6;
+	margin-bottom: 1rem;
+	font-style: italic;
+}
+
+.dzion-room-card__highlights {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.75rem;
+	margin-bottom: 1.25rem;
+}
+
+.dzion-room-card__highlights li {
+	font-size: 0.75rem;
+	color: var(--slate);
+	letter-spacing: 0.04em;
+}
+
+.dzion-room-card__highlights li::before {
+	content: "·";
+	color: var(--gold);
+	margin-right: 0.35rem;
+}
+
+.dzion-room-card__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.dzion-room-card__capacity {
+	font-size: 0.8rem;
+	color: var(--slate);
+}
+
+.dzion-room-card__capacity i {
+	color: var(--gold);
+	margin-right: 0.35rem;
+}
+
+/* —— Room detail —— */
+.dzion-room-detail__hero {
+	position: relative;
+	max-height: 70vh;
+	overflow: hidden;
+}
+
+.dzion-room-detail__hero img {
+	width: 100%;
+	height: 70vh;
+	object-fit: cover;
+	display: block;
+}
+
+.dzion-room-detail__hero-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 30%, rgba(10, 10, 10, 0.85) 100%);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 3rem 1.5rem;
+	max-width: 1100px;
+	margin: 0 auto;
+	width: 100%;
+	left: 0;
+	right: 0;
+}
+
+.dzion-room-detail__hero-overlay h1 {
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 5vw, 3.25rem);
+	font-weight: 300;
+	color: var(--text-on-dark);
+}
+
+.dzion-room-detail__tagline {
+	color: var(--champagne);
+	font-style: italic;
+	margin-top: 0.5rem;
+}
+
+.dzion-room-detail__layout {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 3rem 1.5rem;
+	display: grid;
+	gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+	.dzion-room-detail__layout {
+		grid-template-columns: 1fr 300px;
+		align-items: start;
+	}
+}
+
+.dzion-room-detail__intro {
+	color: var(--text-on-dark-muted);
+	line-height: 1.85;
+	font-size: 1.05rem;
+	margin-bottom: 2rem;
+}
+
+.dzion-room-detail__heading {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	color: var(--text-on-dark);
+	margin-bottom: 1rem;
+}
+
+.dzion-room-detail__amenities {
+	list-style: none;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.65rem;
+	margin-bottom: 2.5rem;
+}
+
+@media (min-width: 600px) {
+	.dzion-room-detail__amenities {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.dzion-room-detail__amenities li {
+	color: var(--text-on-dark-muted);
+	font-size: 0.95rem;
+}
+
+.dzion-room-detail__amenities i {
+	color: var(--gold);
+	margin-right: 0.5rem;
+}
+
+.dzion-room-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 0.75rem;
+}
+
+.dzion-room-gallery__item {
+	padding: 0;
+	border: 1px solid rgba(201, 168, 76, 0.2);
+	background: none;
+	cursor: pointer;
+	overflow: hidden;
+	aspect-ratio: 1;
+}
+
+.dzion-room-gallery__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.35s ease;
+}
+
+.dzion-room-gallery__item:hover img {
+	transform: scale(1.05);
+}
+
+.dzion-booking-card {
+	position: sticky;
+	top: 96px;
+	padding: 2rem;
+	border: 1px solid rgba(201, 168, 76, 0.3);
+	background: rgba(26, 24, 20, 0.95);
+}
+
+.dzion-booking-card h3 {
+	font-family: var(--font-display);
+	color: var(--champagne);
+	font-size: 1.35rem;
+	margin-bottom: 1rem;
+}
+
+.dzion-booking-card__meta {
+	color: var(--text-on-dark-muted);
+	font-size: 0.9rem;
+	margin-bottom: 0.75rem;
+}
+
+.dzion-booking-card__meta i {
+	color: var(--gold);
+	margin-right: 0.35rem;
+}
+
+.dzion-booking-card__rate {
+	font-family: var(--font-display);
+	font-size: 1.75rem;
+	color: var(--champagne);
+	margin-bottom: 0.5rem;
+}
+
+.dzion-booking-card__rate span {
+	font-size: 0.85rem;
+	color: var(--slate);
+	font-family: var(--font-ui);
+}
+
+.dzion-booking-card__note {
+	font-size: 0.85rem;
+	color: var(--slate);
+	margin-bottom: 1.25rem;
+	line-height: 1.5;
+}
+
+.dzion-room-card__meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+	align-items: center;
+}
+
+.dzion-room-card__rate {
+	font-size: 0.85rem;
+	color: var(--gold);
+	letter-spacing: 0.04em;
+}
+
+.btn-gold--block,
+.btn-outline--block {
+	display: block;
+	text-align: center;
+	width: 100%;
+	margin-bottom: 0.75rem;
+}
+
+/* —— Gallery page —— */
+.dzion-gallery-section {
+	max-width: 1100px;
+	margin: 0 auto 3rem;
+	padding: 0 1.5rem;
+}
+
+.dzion-gallery-section__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.dzion-gallery-section__head h2 {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	color: var(--champagne);
+}
+
+.dzion-gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 0.75rem;
+}
+
+.dzion-gallery-item--photo {
+	padding: 0;
+	border: none;
+	background: none;
+	cursor: pointer;
+	aspect-ratio: 4/3;
+	overflow: hidden;
+}
+
+.dzion-gallery-item--photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.35s ease;
+}
+
+.dzion-gallery-item--photo:hover img {
+	transform: scale(1.04);
+}
+
+/* —— Lightbox —— */
+.dzion-lightbox {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+}
+
+.dzion-lightbox.is-open {
+	display: flex;
+}
+
+body.dzion-lightbox-open {
+	overflow: hidden;
+}
+
+.dzion-lightbox__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.92);
+	cursor: pointer;
+}
+
+.dzion-lightbox__stage {
+	position: relative;
+	z-index: 1;
+	max-width: min(1100px, 100%);
+	max-height: 90vh;
+	pointer-events: none;
+}
+
+.dzion-lightbox__img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: min(1100px, 100%);
+	max-height: 90vh;
+	object-fit: contain;
+	pointer-events: auto;
+}
+
+.dzion-lightbox__close {
+	position: absolute;
+	top: 1rem;
+	right: 1.5rem;
+	z-index: 2;
+	background: rgba(10, 10, 10, 0.55);
+	border: 1px solid rgba(201, 168, 76, 0.45);
+	border-radius: 999px;
+	width: 3rem;
+	height: 3rem;
+	color: var(--ivory);
+	font-size: 1.75rem;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.dzion-lightbox__nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 999px;
+	border: 1px solid rgba(201, 168, 76, 0.45);
+	background: rgba(10, 10, 10, 0.55);
+	color: var(--ivory);
+	font-size: 1.1rem;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dzion-lightbox__nav:hover {
+	background: rgba(201, 168, 76, 0.2);
+	border-color: var(--gold);
+}
+
+.dzion-lightbox__nav--prev {
+	left: 1rem;
+}
+
+.dzion-lightbox__nav--next {
+	right: 1rem;
+}
+
+.dzion-lightbox__counter {
+	position: absolute;
+	bottom: 1.25rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 2;
+	margin: 0;
+	padding: 0.35rem 0.85rem;
+	border-radius: 999px;
+	background: rgba(10, 10, 10, 0.55);
+	border: 1px solid rgba(201, 168, 76, 0.35);
+	color: var(--champagne);
+	font-family: var(--font-ui);
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px) {
+	.dzion-lightbox {
+		padding: 1rem 0.25rem;
+	}
+
+	.dzion-lightbox__nav {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.dzion-lightbox__nav--prev {
+		left: 0.35rem;
+	}
+
+	.dzion-lightbox__nav--next {
+		right: 0.35rem;
+	}
+}
+
+/* —— Booking embed —— */
+.dzion-booking-wrap {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 1.5rem 4rem;
+	min-height: 480px;
+}
+
+.dzion-booking-embed {
+	background: var(--charcoal);
+	border: 1px solid rgba(201, 168, 76, 0.2);
+	padding: 2rem;
+	min-height: 400px;
+}
+
+.dzion-booking-placeholder {
+	text-align: center;
+	padding: 3rem 1rem;
+	color: var(--text-on-dark-muted);
+}
+
+.dzion-booking-placeholder a {
+	color: var(--gold);
+}
+
+/* —— Contact form —— */
+.dzion-contact-grid {
+	display: grid;
+	gap: 2rem;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0 1.5rem 4rem;
+}
+
+@media (min-width: 768px) {
+	.dzion-contact-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.dzion-contact-info a {
+	color: var(--gold);
+	text-decoration: none;
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.dzion-contact-form label {
+	display: block;
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--slate);
+	margin-bottom: 0.35rem;
+}
+
+.dzion-contact-form input,
+.dzion-contact-form textarea {
+	width: 100%;
+	background: rgba(26, 24, 20, 0.8);
+	border: 1px solid rgba(201, 168, 76, 0.25);
+	color: var(--text-on-dark);
+	padding: 0.75rem 1rem;
+	margin-bottom: 1rem;
+	font-family: var(--font-ui);
+}
+
+/* —— Site footer —— */
+.dzion-site-footer {
+	background: var(--charcoal);
+	border-top: 1px solid rgba(201, 168, 76, 0.2);
+	padding: 3rem 1.5rem 1.5rem;
+	margin-top: 2rem;
+}
+
+.dzion-site-footer__top {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	gap: 2rem;
+}
+
+@media (min-width: 768px) {
+	.dzion-site-footer__top {
+		grid-template-columns: 2fr 1fr 1fr;
+	}
+}
+
+.dzion-site-footer__logo {
+	height: 40px;
+	margin-bottom: 1rem;
+}
+
+.dzion-site-footer__tagline {
+	color: var(--text-on-dark-muted);
+	line-height: 1.7;
+	font-size: 0.95rem;
+	margin-bottom: 1rem;
+}
+
+.dzion-site-footer__social {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.dzion-site-footer__social a {
+	color: var(--gold);
+	font-size: 1.1rem;
+}
+
+.dzion-site-footer__col h3 {
+	font-family: var(--font-ornament);
+	font-size: 0.7rem;
+	letter-spacing: 0.2em;
+	color: var(--gold);
+	margin-bottom: 1rem;
+}
+
+.dzion-site-footer__col a,
+.dzion-site-footer__col address {
+	display: block;
+	color: var(--text-on-dark-muted);
+	text-decoration: none;
+	margin-bottom: 0.5rem;
+	font-style: normal;
+	font-size: 0.9rem;
+}
+
+.dzion-site-footer__col a:hover {
+	color: var(--gold);
+}
+
+.dzion-site-footer__bottom {
+	max-width: 1100px;
+	margin: 2rem auto 0;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(201, 168, 76, 0.15);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.8rem;
+	color: var(--text-footer-legal);
+}
+
+.dzion-site-footer__bottom nav {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.dzion-site-footer__bottom a {
+	color: var(--text-footer-legal);
+	text-decoration: none;
+}
+
+.dzion-staging-banner {
+	background: var(--bronze);
+	color: var(--ivory);
+	text-align: center;
+	padding: 0.5rem 1rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 200;
+}

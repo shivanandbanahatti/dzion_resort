@@ -1,0 +1,5 @@
+{%- if dzion_script_hrefs is defined %}
+{%- for href in dzion_script_hrefs %}
+<script type="text/javascript" src="{{ href }}?v={{ dzion_site_js_v | default(dzion_js_v) | default(1) }}" defer></script>
+{%- endfor %}
+{%- endif %}

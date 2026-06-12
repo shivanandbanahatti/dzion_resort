@@ -1,0 +1,47 @@
+{% set book_url = booking_href | default('/book') %}
+<header class="dzion-nav" id="dzion-nav" role="banner">
+	<div class="dzion-nav__inner">
+		<a href="/" class="dzion-nav__logo" aria-label="Dzion Resort Coorg — Home">
+			<img src="/assets/dzion_resort/images/logo-white.svg" alt="" class="dzion-nav__logo-img" width="120" height="40" />
+			<span class="dzion-nav__logo-text">D-ZION</span>
+		</a>
+
+		<nav class="dzion-nav__links" aria-label="Main navigation">
+			<a href="/rooms">Rooms</a>
+			<a href="/dining">Dining</a>
+			<a href="/activities">Experiences</a>
+			<a href="/gallery">Gallery</a>
+			<a href="/about">About</a>
+			<a href="/contact">Contact</a>
+		</nav>
+
+		<div class="dzion-nav__actions">
+			{% if whatsapp_url is defined and whatsapp_url %}
+			<a href="{{ whatsapp_url }}" class="dzion-nav__wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+				<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+			</a>
+			{% endif %}
+			<a href="{{ book_url }}" class="btn-gold btn-gold--sm dzion-nav__book"
+				{% if book_url.startswith('http') %}target="_blank" rel="noopener"{% endif %}>
+				Book Now
+			</a>
+			<button type="button" class="dzion-nav__toggle" id="dzion-nav-toggle" aria-expanded="false" aria-controls="dzion-nav-drawer">
+				<span></span><span></span><span></span>
+				<span class="sr-only">Menu</span>
+			</button>
+		</div>
+	</div>
+
+	<div class="dzion-nav__drawer" id="dzion-nav-drawer" hidden>
+		<nav aria-label="Mobile navigation">
+			<a href="/rooms">Rooms</a>
+			<a href="/dining">Dining</a>
+			<a href="/activities">Experiences</a>
+			<a href="/gallery">Gallery</a>
+			<a href="/about">About</a>
+			<a href="/contact">Contact</a>
+			<a href="{{ book_url }}" class="btn-gold"
+				{% if book_url.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Book Now</a>
+		</nav>
+	</div>
+</header>

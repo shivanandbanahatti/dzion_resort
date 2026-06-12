@@ -184,9 +184,10 @@
 		var video = document.querySelector(".hero-video--mp4");
 		var muteBtn = document.getElementById("muteToggle");
 		var muteIcon = document.getElementById("muteIcon");
-		if (!video || !muteBtn || !muteIcon) {
+		if (!video || !muteBtn || !muteIcon || muteBtn.dataset.muteBound === "1") {
 			return;
 		}
+		muteBtn.dataset.muteBound = "1";
 
 		function syncMuteState() {
 			var muted = video.muted;
@@ -201,8 +202,10 @@
 		}, 3200);
 
 		muteBtn.addEventListener("click", function () {
-			video.muted = !video.muted;
-			if (!video.paused) {
+			var willUnmute = video.muted;
+			video.muted = !willUnmute;
+			if (willUnmute) {
+				video.volume = 1;
 				video.play().catch(function () {
 					/* ignore autoplay follow-up failures */
 				});
@@ -279,9 +282,10 @@
 	};
 
 	document.addEventListener("DOMContentLoaded", function () {
-		if (!document.body.classList.contains("dzion-body")) {
+		if (!document.body.classList.contains("dzion-body") || window.__dzionPageInit) {
 			return;
 		}
+		window.__dzionPageInit = true;
 		setupCursor();
 		runDzionAnimations();
 		setupCountdown();

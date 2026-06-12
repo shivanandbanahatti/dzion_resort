@@ -1,7 +1,7 @@
 app_name = "dzion_resort"
 app_title = "Dzion Resort"
 app_publisher = "ATHRU Technologies"
-app_description = "Website for Dzion Resort Coorg"
+app_description = "Resort website CMS with room management, Djubo sync, and booking engine — reusable per property"
 app_email = "contact@athrutec.com"
 app_license = "mit"
 
@@ -28,13 +28,8 @@ add_to_apps_screen = [
 # app_include_css = "/assets/dzion_resort/css/dzion_resort.css"
 # app_include_js = "/assets/dzion_resort/js/dzion_resort.js"
 
-# include js, css files in header of web template
-web_include_css = [
-	"/assets/dzion_resort/css/dzion.css",
-]
-web_include_js = [
-	"/assets/dzion_resort/js/dzion.js",
-]
+# Landing page loads dzion.css / dzion.js via www/index.py (cache-busted).
+# Do not add web_include_* here — duplicates scripts and breaks hero mute toggle.
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "dzion_resort/public/scss/website"
@@ -47,7 +42,10 @@ web_include_js = [
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Dzion Room Type": "public/js/dzion_room_type.js",
+	"Resort Settings": "public/js/resort_settings.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -65,6 +63,8 @@ home_page = "index"
 
 website_route_rules = [
 	{"from_route": "/dzion", "to_route": "index"},
+	{"from_route": "/packages/<name>", "to_route": "package"},
+	{"from_route": "/rooms/<slug>", "to_route": "room_detail"},
 	# Custom SEO routes (see www/dzion_sitemap.py, www/dzion_robots.py)
 	{"from_route": "/sitemap.xml", "to_route": "dzion_sitemap.xml"},
 	{"from_route": "/robots.txt", "to_route": "dzion_robots.txt"},
@@ -83,6 +83,10 @@ website_route_rules = [
 
 # automatically load and sync documents of this doctype from downstream apps
 # importable_doctypes = [doctype_1]
+
+# Website context (all public pages)
+# ---------------------------------
+update_website_context = "dzion_resort.website_context.update_website_context"
 
 # Jinja
 # ----------
@@ -159,23 +163,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"dzion_resort.tasks.all"
-# 	],
-# 	"daily": [
-# 		"dzion_resort.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"dzion_resort.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"dzion_resort.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"dzion_resort.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"dzion_resort.integrations.djubo.sync.scheduled_sync",
+	],
+}
 
 # Testing
 # -------
@@ -217,6 +209,7 @@ extend_doctype_class = {
 # ----------------
 before_request = [
 	"dzion_resort.website_hooks.set_landing_page_no_cache",
+	"dzion_resort.website_hooks.guard_prelaunch_routes",
 ]
 after_request = [
 	"dzion_resort.website_hooks.set_static_asset_cache_headers",

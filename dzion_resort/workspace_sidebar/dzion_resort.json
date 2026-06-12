@@ -1,0 +1,71 @@
+{
+ "app": "dzion_resort",
+ "doctype": "Workspace Sidebar",
+ "header_icon": "building",
+ "module": "Dzion Resort",
+ "name": "Dzion Resort",
+ "standard": 1,
+ "title": "Dzion Resort",
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "home",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Home",
+   "link_to": "Dzion Resort",
+   "link_type": "Workspace",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "settings",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Resort Settings",
+   "link_to": "Resort Settings",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "hotel",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Resort Rooms",
+   "link_to": "Dzion Room Type",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "share-2",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Social Links",
+   "link_to": "Resort Social Link",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "notebook-pen",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Blog Posts",
+   "link_to": "Dzion Blog Post",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{% set book_url = booking_href | default('/book') %}
+<section class="dzion-hero dzion-hero--home" id="hero">
+	<div class="dzion-hero__media">
+		{% if is_mp4 %}
+		<video class="dzion-hero__video" autoplay muted loop playsinline
+			poster="{{ video_poster_url or '/assets/dzion_resort/images/video-poster.svg' }}" preload="auto">
+			<source src="{{ hero_video_url }}" type="video/mp4" />
+		</video>
+		{% elif video_poster_url %}
+		<img class="dzion-hero__poster" src="{{ video_poster_url }}" alt="Dzion Resort Coorg" />
+		{% else %}
+		<div class="dzion-hero__fallback"></div>
+		{% endif %}
+		<div class="dzion-hero__overlay" aria-hidden="true"></div>
+	</div>
+	<div class="dzion-hero__content">
+		<p class="dzion-hero__eyebrow">Coorg, Karnataka</p>
+		<h1 class="dzion-hero__title">{{ settings.tagline or "Where the Mist Meets Luxury" }}</h1>
+		<p class="dzion-hero__lead">{{ settings.hero_subtext or "An intimate luxury retreat in the misty hills of Coorg." }}</p>
+		<div class="dzion-hero__cta">
+			<a href="{{ book_url }}" class="btn-gold"
+				{% if book_url.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Reserve Your Stay</a>
+			<a href="/rooms" class="btn-outline">Explore Rooms</a>
+		</div>
+	</div>
+</section>
+
+<section class="dzion-section dzion-section--intro">
+	<div class="dzion-section__inner">
+		<span class="dzion-kicker">The Resort</span>
+		<h2 class="dzion-section__title">A sanctuary above the <em>coffee estates</em></h2>
+		<p class="dzion-section__text">
+			Dzion Resort Coorg blends contemporary comfort with the raw beauty of the Western Ghats —
+			private pools, curated dining, and experiences woven through rainforest trails and plantation vistas.
+		</p>
+		<a href="/about" class="dzion-link">Our story <span aria-hidden="true">→</span></a>
+	</div>
+</section>
+
+<section class="dzion-section dzion-section--cards">
+	<div class="dzion-section__inner">
+		<span class="dzion-kicker">Stay</span>
+		<h2 class="dzion-section__title">Rooms &amp; retreats</h2>
+		<div class="dzion-room-grid dzion-room-grid--compact dzion-room-grid--home">
+			{% for room in (rooms or [])[:3] %}
+			<article class="dzion-room-card dzion-room-card--image">
+				<a href="/rooms/{{ room.slug }}" class="dzion-room-card__media">
+					<img src="{{ room.hero_image }}" alt="{{ room.title }}" loading="lazy" />
+					<span class="dzion-room-card__badge">{{ room.category }}</span>
+				</a>
+				<div class="dzion-room-card__body">
+					<h3><a href="/rooms/{{ room.slug }}">{{ room.title }}</a></h3>
+					<p class="dzion-room-card__tagline">{{ room.tagline }}</p>
+					<a href="/rooms/{{ room.slug }}" class="dzion-link">View room <span aria-hidden="true">→</span></a>
+				</div>
+			</article>
+			{% else %}
+			<article class="dzion-card">
+				<h3>Luxury Villas</h3>
+				<p>Spacious sanctuaries with valley views and private outdoor experiences.</p>
+				<a href="/rooms" class="dzion-link">View rooms <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="dzion-card">
+				<h3>Honeymoon Escapes</h3>
+				<p>Romantic packages with candlelight dining and curated Coorg experiences.</p>
+				<a href="/packages/honeymoon" class="dzion-link">Honeymoon <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="dzion-card">
+				<h3>Family Retreats</h3>
+				<p>Multi-room stays and activities for every generation in nature.</p>
+				<a href="/packages/family" class="dzion-link">Family packages <span aria-hidden="true">→</span></a>
+			</article>
+			{% endfor %}
+		</div>
+		<p class="dzion-section__cta-link"><a href="/rooms" class="dzion-link">View all 7 accommodations <span aria-hidden="true">→</span></a></p>
+	</div>
+</section>
+
+<section class="dzion-section dzion-section--cta">
+	<div class="dzion-section__inner dzion-section__inner--center">
+		<h2 class="dzion-section__title">Plan your escape to Coorg</h2>
+		<p class="dzion-section__text">Direct reservations · Bespoke packages · WhatsApp concierge</p>
+		<div class="dzion-hero__cta">
+			<a href="{{ book_url }}" class="btn-gold"
+				{% if book_url.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Check Availability</a>
+			{% if whatsapp_url %}
+			<a href="{{ whatsapp_url }}" class="btn-outline" target="_blank" rel="noopener">WhatsApp Us</a>
+			{% endif %}
+		</div>
+	</div>
+</section>

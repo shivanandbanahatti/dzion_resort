@@ -1,0 +1,64 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero dzion-page-hero--rooms">
+	<p class="dzion-kicker">Accommodations</p>
+	<h1>Rooms, Villas &amp; Cottages</h1>
+	<p>Seven distinct ways to stay at Dzion — from private pool suites to family villas and group dormitory, all immersed in Coorg's estates and rainforest.</p>
+</section>
+
+<section class="dzion-rooms-filter" aria-label="Room categories">
+	<div class="dzion-rooms-filter__inner">
+		<button type="button" class="dzion-filter-btn is-active" data-filter="all">All</button>
+		{% for cat in room_categories %}
+		<button type="button" class="dzion-filter-btn" data-filter="{{ cat | lower }}">{{ cat }}</button>
+		{% endfor %}
+	</div>
+</section>
+
+<div class="dzion-room-grid dzion-room-grid--catalog">
+	{% for room in rooms %}
+	<article class="dzion-room-card dzion-room-card--image" data-category="{{ room.category | lower }}">
+		<a href="/rooms/{{ room.slug }}" class="dzion-room-card__media">
+			<img src="{{ room.hero_image }}" alt="{{ room.title }} at Dzion Resort Coorg" loading="lazy" />
+			<span class="dzion-room-card__badge">{{ room.category }}</span>
+		</a>
+		<div class="dzion-room-card__body">
+			<h2><a href="/rooms/{{ room.slug }}">{{ room.title }}</a></h2>
+			<p class="dzion-room-card__tagline">{{ room.tagline }}</p>
+			<ul class="dzion-room-card__highlights">
+				{% for h in room.highlights[:3] %}
+				<li>{{ h }}</li>
+				{% endfor %}
+			</ul>
+			<div class="dzion-room-card__footer">
+				<div class="dzion-room-card__meta-row">
+				{% if room.capacity %}
+				<span class="dzion-room-card__capacity"><i class="fa-solid fa-user-group" aria-hidden="true"></i> Up to {{ room.capacity }}</span>
+				{% endif %}
+				{% if room.djubo_rate_from %}
+				<span class="dzion-room-card__rate">From ₹{{ "{:,.0f}".format(room.djubo_rate_from) }}</span>
+				{% endif %}
+				</div>
+				<a href="/rooms/{{ room.slug }}" class="dzion-link">View &amp; book <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</article>
+	{% endfor %}
+</div>
+
+<section class="dzion-section dzion-section--cta">
+	<div class="dzion-section__inner dzion-section__inner--center">
+		<h2 class="dzion-section__title">Not sure which stay suits you?</h2>
+		<p class="dzion-section__text">Our reservations team will recommend the perfect room for your dates and occasion.</p>
+		<div class="dzion-hero__cta">
+			<a href="{{ booking_href | default('/book') }}" class="btn-gold">Check Availability</a>
+			{% if whatsapp_url is defined and whatsapp_url %}
+			<a href="{{ whatsapp_url }}" class="btn-outline" target="_blank" rel="noopener">WhatsApp Us</a>
+			{% endif %}
+		</div>
+	</div>
+</section>
+
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

@@ -10,6 +10,9 @@
 	{%- set _desc = pm.get("description") or (description if description is defined else "") -%}
 	<title>{{ _title }}</title>
 
+	{%- if is_staging is defined and is_staging %}
+	<meta name="robots" content="noindex, nofollow" />
+	{%- endif %}
 	<meta name="description" content="{{ _desc }}" />
 	{%- if pm.get("keywords") %}
 	<meta name="keywords" content="{{ pm.keywords }}" />
@@ -62,6 +65,7 @@
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
+	{%- block head_include %}{% endblock %}
 	{%- for href in (dzion_stylesheet_hrefs if dzion_stylesheet_hrefs is defined else []) %}
 	<link type="text/css" rel="stylesheet" href="{{ href }}?v={{ dzion_css_v|default(1) }}" />
 	{%- endfor %}
@@ -74,8 +78,41 @@
 	{%- endfor -%}
 </head>
 
-<body class="dzion-body">
-{% block page_body %}{% endblock %}
-{% block footer_scripts %}{% endblock %}
+<body class="dzion-body{% if body_extra_class is defined and body_extra_class %} {{ body_extra_class }}{% endif %}" data-path="{{ path | e }}" frappe-session-status="{{ 'logged-in' if frappe.session.user != 'Guest' else 'logged-out' }}">
+	{%- block navbar %}{% endblock %}
+	{%- block content %}{% endblock %}
+	{% block page_body %}{% endblock %}
+	{%- block footer %}{% endblock %}
+	{% block footer_scripts %}{% endblock %}
+	{%- if dzion_script_hrefs is defined and (show_coming_soon is not defined or not show_coming_soon) %}
+	{% include "templates/includes/lightbox.html" %}
+	{% include "templates/includes/site_scripts.html" %}
+	{%- endif %}
+
+	<div id="all-symbols" style="display:none"></div>
+
+	{% block base_scripts %}
+	<script>
+		window.frappe = window.frappe || {};
+		frappe.ready_events = frappe.ready_events || [];
+		frappe.ready = function(fn) { frappe.ready_events.push(fn); };
+	</script>
+	{% if boot is defined %}
+	{%- set boot_json = frappe.utils.orjson_dumps(boot, default=frappe.json_handler) -%}
+	<script id="frappe-boot-data" type="application/json">{{ boot_json | safe }}</script>
+	<script>
+		frappe.boot = JSON.parse(document.getElementById('frappe-boot-data').textContent);
+		frappe.sys_defaults = frappe.boot.sysdefaults;
+	</script>
+	{{ include_script('frappe-web.bundle.js') }}
+	{% endif %}
+	{% endblock %}
+
+	{%- for link in (web_include_js or []) %}
+	{{ include_script(link) }}
+	{%- endfor %}
+
+	{%- block script %}{% endblock %}
+	<!-- csrf_token -->
 </body>
 </html>

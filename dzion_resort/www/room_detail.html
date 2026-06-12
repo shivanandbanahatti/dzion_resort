@@ -1,0 +1,80 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+{% set book_url = booking_href | default('/book') %}
+
+<article class="dzion-room-detail">
+	<div class="dzion-room-detail__hero">
+		<img src="{{ room.hero_image }}" alt="{{ room.title }}" />
+		<div class="dzion-room-detail__hero-overlay">
+			<p class="dzion-kicker">{{ room.category }}</p>
+			<h1>{{ room.title }}</h1>
+			<p class="dzion-room-detail__tagline">{{ room.tagline }}</p>
+		</div>
+	</div>
+
+	<div class="dzion-room-detail__layout">
+		<div class="dzion-room-detail__main">
+			<div class="dzion-room-detail__intro">{{ room.description_html | safe if room.description_html else room.description }}</div>
+
+			<h2 class="dzion-room-detail__heading">Highlights</h2>
+			<ul class="dzion-room-detail__amenities">
+				{% for item in room.highlights %}
+				<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ item }}</li>
+				{% endfor %}
+			</ul>
+
+			<h2 class="dzion-room-detail__heading">Gallery</h2>
+			<div class="dzion-room-gallery" id="room-gallery">
+				{% for img in room.gallery %}
+				<button type="button" class="dzion-room-gallery__item" data-full="{{ img }}">
+					<img src="{{ img }}" alt="{{ room.title }} — photo {{ loop.index }}" loading="lazy" />
+				</button>
+				{% endfor %}
+			</div>
+		</div>
+
+		<aside class="dzion-room-detail__aside">
+			<div class="dzion-booking-card">
+				<h3>Reserve this stay</h3>
+				{% if room.capacity %}
+				<p class="dzion-booking-card__meta"><i class="fa-solid fa-user-group"></i> Up to {{ room.capacity }} guests</p>
+				{% endif %}
+				{% if room.djubo_rate_from %}
+				<p class="dzion-booking-card__rate">From ₹ {{ "{:,.0f}".format(room.djubo_rate_from) }} <span>/ night</span></p>
+				{% endif %}
+				<p class="dzion-booking-card__note">Live rates &amp; availability on our secure booking page.</p>
+				<a href="{{ book_url }}" class="btn-gold btn-gold--block"
+					{% if book_url.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Check Availability</a>
+				{% if whatsapp_url is defined and whatsapp_url %}
+				<a href="{{ whatsapp_url }}?text={{ ('Enquiry for ' ~ room.title) | urlencode }}" class="btn-outline btn-outline--block" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+				{% endif %}
+			</div>
+		</aside>
+	</div>
+</article>
+
+{% if other_rooms %}
+<section class="dzion-section">
+	<div class="dzion-section__inner">
+		<span class="dzion-kicker">Explore more</span>
+		<h2 class="dzion-section__title">Other accommodations</h2>
+		<div class="dzion-room-grid dzion-room-grid--compact">
+			{% for r in other_rooms %}
+			<article class="dzion-room-card dzion-room-card--image">
+				<a href="/rooms/{{ r.slug }}" class="dzion-room-card__media">
+					<img src="{{ r.hero_image }}" alt="{{ r.title }}" loading="lazy" />
+				</a>
+				<div class="dzion-room-card__body">
+					<h2><a href="/rooms/{{ r.slug }}">{{ r.title }}</a></h2>
+					<a href="/rooms/{{ r.slug }}" class="dzion-link">View <span aria-hidden="true">→</span></a>
+				</div>
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<p class="dzion-kicker">Gallery</p>
+	<h1>Inside Dzion Resort</h1>
+	<p>Explore our suites, cottages, villas, and shared spaces across the Coorg estate.</p>
+</section>
+
+{% for section in gallery_sections %}
+<section class="dzion-gallery-section">
+	<div class="dzion-gallery-section__head">
+		<h2>{{ section.title }}</h2>
+		<a href="/rooms/{{ section.slug }}" class="dzion-link">View room <span aria-hidden="true">→</span></a>
+	</div>
+	<div class="dzion-gallery-grid">
+		{% for img in section.images %}
+		<button type="button" class="dzion-gallery-item dzion-gallery-item--photo" data-full="{{ img }}">
+			<img src="{{ img }}" alt="{{ section.title }} at Dzion Resort" loading="lazy" />
+		</button>
+		{% endfor %}
+	</div>
+</section>
+{% endfor %}
+
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

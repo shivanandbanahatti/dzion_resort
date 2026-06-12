@@ -1,0 +1,17 @@
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+<section class="dzion-page-hero">
+	<h1>{{ package_title }}</h1>
+	<p>{{ package_intro }}</p>
+</section>
+<div class="dzion-content">
+	<p>Share your dates and preferences — our reservations team will craft a bespoke package with rooms, meals, and experiences.</p>
+	<p><a href="{{ booking_href }}" class="btn-gold"
+		{% if booking_href.startswith('http') %}target="_blank" rel="noopener"{% endif %}>Check Availability</a></p>
+	{% if whatsapp_url %}
+	<p><a href="{{ whatsapp_url }}" class="dzion-link" target="_blank" rel="noopener">Or message us on WhatsApp →</a></p>
+	{% endif %}
+</div>
+{% include "templates/includes/site_layout_close.html" %}
+{% endblock %}

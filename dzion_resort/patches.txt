@@ -3,4 +3,7 @@
 # Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
 
 [post_model_sync]
-# Patches added in this section will be executed after doctypes are migrated
+dzion_resort.patches.v1_create_resort_manager_role
+dzion_resort.patches.v1_seed_rooms_from_catalog
+dzion_resort.patches.v1_seed_resort_contact_and_social
+dzion_resort.patches.v1_setup_desk_navigation

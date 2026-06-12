@@ -1,10 +1,55 @@
-{% extends "templates/web.html" %}
-{% block page_content %}
-<article class="dzion-room-type container py-5">
-	<h1>{{ title }}</h1>
-	{% if capacity %}
-	<p class="text-muted">Sleeps up to {{ capacity }} guests</p>
-	{% endif %}
-	<div class="dzion-room-description">{{ description | safe }}</div>
+{% extends "templates/base.html" %}
+{% block page_body %}
+{% include "templates/includes/site_layout_open.html" %}
+{% set book_url = booking_href | default('/book') %}
+{% set room = room if room is defined else {} %}
+
+<article class="dzion-room-detail">
+	<div class="dzion-room-detail__hero">
+		{% if room.hero_image %}
+		<img src="{{ room.hero_image }}" alt="{{ title }}" />
+		{% endif %}
+		<div class="dzion-room-detail__hero-overlay">
+			<p class="dzion-kicker">{{ room.category or 'Room' }}</p>
+			<h1>{{ title }}</h1>
+			{% if room.tagline %}<p class="dzion-room-detail__tagline">{{ room.tagline }}</p>{% endif %}
+		</div>
+	</div>
+
+	<div class="dzion-room-detail__layout">
+		<div class="dzion-room-detail__main">
+			<div class="dzion-room-detail__intro">{{ description | safe }}</div>
+			{% if room.highlights %}
+			<h2 class="dzion-room-detail__heading">Highlights</h2>
+			<ul class="dzion-room-detail__amenities">
+				{% for item in room.highlights %}
+				<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ item }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+			{% if room.gallery %}
+			<h2 class="dzion-room-detail__heading">Gallery</h2>
+			<div class="dzion-room-gallery">
+				{% for img in room.gallery %}
+				<button type="button" class="dzion-room-gallery__item" data-full="{{ img }}">
+					<img src="{{ img }}" alt="{{ title }}" loading="lazy" />
+				</button>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+		<aside class="dzion-room-detail__aside">
+			<div class="dzion-booking-card">
+				<h3>Reserve this stay</h3>
+				{% if capacity %}<p class="dzion-booking-card__meta"><i class="fa-solid fa-user-group"></i> Up to {{ capacity }} guests</p>{% endif %}
+				{% if room.djubo_rate_from %}
+				<p class="dzion-booking-card__rate">From ₹ {{ "{:,.0f}".format(room.djubo_rate_from) }} <span>/ night</span></p>
+				{% endif %}
+				<a href="{{ book_url }}" class="btn-gold btn-gold--block">Check Availability</a>
+			</div>
+		</aside>
+	</div>
 </article>
+
+{% include "templates/includes/site_layout_close.html" %}
 {% endblock %}

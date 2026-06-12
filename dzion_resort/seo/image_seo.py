@@ -30,10 +30,12 @@ def _is_public_image(doc: Document) -> bool:
 
 def validate_file_image_seo(doc: Document, method: str | None = None) -> None:
 	"""Hook: File validate — soft validation with messages (does not block save in v1)."""
+	if frappe.flags.in_install or frappe.flags.in_patch:
+		return
 	if not _is_public_image(doc):
 		return
 	name = cstr(doc.file_name or "")
-	desc = (doc.description or "").strip()
+	desc = cstr(getattr(doc, "description", None) or "").strip()
 
 	if desc and ALT_SUFFIX.lower() not in desc.lower():
 		frappe.msgprint(

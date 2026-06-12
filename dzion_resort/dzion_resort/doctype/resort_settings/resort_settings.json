@@ -4,7 +4,9 @@
  "creation": "2026-03-28 00:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
+  "field_order": [
+  "launch_section",
+  "site_launched",
   "contact_section",
   "phone",
   "whatsapp",
@@ -19,7 +21,18 @@
   "hero_subtext",
   "launch_date",
   "col_break_2",
+  "booking_section",
+  "booking_provider",
   "booking_url",
+  "booking_embed_mode",
+  "booking_embed_script",
+  "djubo_section",
+  "djubo_sync_enabled",
+  "djubo_property_id",
+  "djubo_api_base_url",
+  "djubo_api_token",
+  "column_break_djubo",
+  "djubo_last_sync",
   "footer_tagline",
   "video_section",
   "video_url",
@@ -31,18 +44,30 @@
  ],
  "fields": [
   {
+   "fieldname": "launch_section",
+   "fieldtype": "Section Break",
+   "label": "Website Launch"
+  },
+  {
+   "default": "0",
+   "description": "When enabled on production, the homepage shows the full resort website instead of Coming Soon. Staging always shows the full site.",
+   "fieldname": "site_launched",
+   "fieldtype": "Check",
+   "label": "Site Launched (Production)"
+  },
+  {
    "fieldname": "contact_section",
    "fieldtype": "Section Break",
    "label": "Contact Information"
   },
   {
-   "description": "Displayed in footer and contact section. Include country code e.g. +91 98765 43210",
+   "description": "Displayed in footer and contact section. Include country code e.g. +91 98454 80839",
    "fieldname": "phone",
    "fieldtype": "Data",
    "label": "Phone Number"
   },
   {
-   "description": "Full number with country code for wa.me link e.g. 919876543210",
+   "description": "Full number with country code for wa.me link e.g. 9845480839",
    "fieldname": "whatsapp",
    "fieldtype": "Data",
    "label": "WhatsApp Number"
@@ -110,10 +135,77 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "External booking link shown as CTA button",
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Booking"
+  },
+  {
+   "fieldname": "booking_provider",
+   "fieldtype": "Select",
+   "label": "Booking Provider",
+   "options": "\nDjubo\nSTAAH\nExternal URL\nEmbed Script Only"
+  },
+  {
+   "description": "Fallback external URL (OTA or hosted booking page) when embed is not configured",
    "fieldname": "booking_url",
    "fieldtype": "Data",
-   "label": "Booking / Reservation URL"
+   "label": "External Booking URL"
+  },
+  {
+   "default": "Full Page",
+   "fieldname": "booking_embed_mode",
+   "fieldtype": "Select",
+   "label": "Embed Mode",
+   "options": "Full Page\nPopup"
+  },
+  {
+   "description": "Paste the booking engine embed snippet from Djubo / STAAH (HTML or script)",
+   "fieldname": "booking_embed_script",
+   "fieldtype": "Code",
+   "label": "Booking Embed Script",
+   "options": "HTML"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "djubo_section",
+   "fieldtype": "Section Break",
+   "label": "Djubo / PMS Integration"
+  },
+  {
+   "default": "0",
+   "description": "When enabled, room rates and availability sync from Djubo on a schedule",
+   "fieldname": "djubo_sync_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Djubo Sync"
+  },
+  {
+   "depends_on": "eval:doc.djubo_sync_enabled",
+   "fieldname": "djubo_property_id",
+   "fieldtype": "Data",
+   "label": "Djubo Property ID"
+  },
+  {
+   "default": "https://api.djubo.com/v1",
+   "depends_on": "eval:doc.djubo_sync_enabled",
+   "fieldname": "djubo_api_base_url",
+   "fieldtype": "Data",
+   "label": "Djubo API Base URL"
+  },
+  {
+   "depends_on": "eval:doc.djubo_sync_enabled",
+   "fieldname": "djubo_api_token",
+   "fieldtype": "Password",
+   "label": "Djubo API Token"
+  },
+  {
+   "fieldname": "column_break_djubo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "djubo_last_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Djubo Sync",
+   "read_only": 1
   },
   {
    "default": "A sanctuary of refined luxury in the coffee estates of Coorg. Where ancient forests meet timeless hospitality.",
@@ -185,6 +277,11 @@
   {
    "read": 1,
    "role": "Website Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Resort Manager",
    "write": 1
   }
  ],

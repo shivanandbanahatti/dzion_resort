@@ -1,17 +1,34 @@
 {
  "actions": [],
  "allow_guest_to_view": 1,
+ "allow_rename": 1,
  "creation": "2026-04-11 00:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "title",
+  "slug",
   "route",
   "published",
   "column_break_1",
+  "room_category",
   "capacity",
+  "sort_order",
   "section_desc",
-  "description"
+  "tagline",
+  "description",
+  "section_media",
+  "hero_image",
+  "section_highlights",
+  "highlights",
+  "section_gallery",
+  "gallery",
+  "section_djubo",
+  "djubo_room_type_id",
+  "column_break_djubo",
+  "djubo_rate_from",
+  "djubo_availability",
+  "djubo_last_synced"
  ],
  "fields": [
   {
@@ -22,7 +39,16 @@
    "reqd": 1
   },
   {
-   "description": "e.g. rooms/pool-villa",
+   "description": "URL segment e.g. suite-with-private-pool",
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Slug",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Website path e.g. rooms/suite-with-private-pool",
    "fieldname": "route",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -35,11 +61,18 @@
    "fieldname": "published",
    "fieldtype": "Check",
    "in_list_view": 1,
-   "label": "Published"
+   "label": "Published on Website"
   },
   {
    "fieldname": "column_break_1",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "room_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Suite\nVilla\nCottage\nRoom\nDormitory"
   },
   {
    "fieldname": "capacity",
@@ -47,15 +80,93 @@
    "label": "Max Guests"
   },
   {
+   "default": "0",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
    "fieldname": "section_desc",
    "fieldtype": "Section Break",
    "label": "Description"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Small Text",
+   "label": "Tagline"
   },
   {
    "fieldname": "description",
    "fieldtype": "Text Editor",
    "label": "Details",
    "reqd": 1
+  },
+  {
+   "fieldname": "section_media",
+   "fieldtype": "Section Break",
+   "label": "Photos"
+  },
+  {
+   "description": "Main image on room cards and hero. Changes reflect on the website immediately after save.",
+   "fieldname": "hero_image",
+   "fieldtype": "Attach Image",
+   "label": "Hero Image"
+  },
+  {
+   "fieldname": "section_highlights",
+   "fieldtype": "Section Break",
+   "label": "Highlights"
+  },
+  {
+   "fieldname": "highlights",
+   "fieldtype": "Table",
+   "label": "Highlights",
+   "options": "Resort Room Highlight"
+  },
+  {
+   "fieldname": "section_gallery",
+   "fieldtype": "Section Break",
+   "label": "Gallery"
+  },
+  {
+   "fieldname": "gallery",
+   "fieldtype": "Table",
+   "label": "Gallery Images",
+   "options": "Resort Room Gallery Image"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_djubo",
+   "fieldtype": "Section Break",
+   "label": "Djubo / PMS Sync"
+  },
+  {
+   "description": "Room type ID from Djubo — used to sync live rates and availability",
+   "fieldname": "djubo_room_type_id",
+   "fieldtype": "Data",
+   "label": "Djubo Room Type ID"
+  },
+  {
+   "fieldname": "column_break_djubo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "djubo_rate_from",
+   "fieldtype": "Currency",
+   "label": "Rate From (Synced)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "djubo_availability",
+   "fieldtype": "Int",
+   "label": "Availability (Synced)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "djubo_last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last Synced",
+   "read_only": 1
   }
  ],
  "has_web_view": 1,
@@ -63,7 +174,7 @@
  "index_web_pages_for_search": 1,
  "is_published_field": "published",
  "links": [],
- "modified": "2026-04-11 00:00:00.000000",
+ "modified": "2026-06-11 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dzion Resort",
  "name": "Dzion Room Type",
@@ -78,13 +189,20 @@
   },
   {
    "create": 1,
+   "delete": 1,
    "read": 1,
    "role": "Website Manager",
    "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Resort Manager",
+   "write": 1
   }
  ],
- "sort_field": "modified",
- "sort_order": "DESC",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
  "states": [],
  "title_field": "title",
  "track_changes": 1
